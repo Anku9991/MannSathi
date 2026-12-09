@@ -1,0 +1,16 @@
+{
+  "name": "mannsaathi-companion-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny server for MannSaathi's optional AI companion. Holds the AI key so the app never does.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/index.ts",
+    "demo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/index.ts --demo",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

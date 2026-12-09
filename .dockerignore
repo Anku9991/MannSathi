@@ -1,0 +1,9 @@
+# Only the companion server is built as a container (server/Dockerfile).
+**/node_modules
+dist
+assets
+public
+.expo
+.git
+__tests__
+*.png

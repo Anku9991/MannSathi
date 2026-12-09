@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "MannSaathi",
+    "slug": "mannsaathi",
+    "scheme": "mannsaathi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F5F8F8",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.mannsaathi.app",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "org.mannsaathi.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F6F6B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F5F8F8",
+          "dark": {
+            "backgroundColor": "#0F1B1F"
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "MannSaathi uses the microphone only when you record a private voice note. It stays on your phone.",
+          "enableBackgroundPlayback": true
+        }
+      ],
+      "expo-notifications",
+      "expo-localization",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "MannSaathi",
+      "shortName": "MannSaathi",
+      "lang": "en",
+      "themeColor": "#1F6F6B",
+      "backgroundColor": "#F5F8F8",
+      "description": "A calm, private daily mood check-in companion. A wellbeing companion, not a medical diagnosis tool.",
+      "output": "single",
+      "bundler": "metro"
+    }
+  }
+}

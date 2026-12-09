@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MannSaathi</title>
+    <meta name="description" content="A calm, private daily mood check-in companion in English and Hindi. A wellbeing companion, not a medical diagnosis tool." />
+    <meta name="theme-color" content="#F5F8F8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1B1F" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Installable web app (PWA) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MannSaathi" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Privacy: no referrer sent anywhere; the app makes no network requests of its own. -->
+    <meta name="referrer" content="no-referrer" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #f5f8f8;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #0f1b1f;
+        }
+      }
+      body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>MannSaathi needs JavaScript to run.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
