@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -48,9 +49,14 @@ export default function Help() {
       </Card>
 
       <Card style={styles.card}>
-        <Heading icon="calendar" tone="primary" title={t('help.counsellorTitle')} />
+        <Heading icon="hospital" tone="primary" title={t('help.counsellorTitle')} />
         <AppText color="textMuted">{t('help.counsellorBody')}</AppText>
-        <Button variant="secondary" label={t('help.counsellorSoon')} onPress={() => undefined} disabled />
+        <Button
+          variant="secondary"
+          icon="calendar"
+          label={t('help.counsellorBook')}
+          onPress={() => router.push('/consultation')}
+        />
       </Card>
 
       <AppText variant="caption" color="textMuted">

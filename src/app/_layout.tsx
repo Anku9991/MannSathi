@@ -13,6 +13,7 @@ import { deviceLanguage, setLanguage } from '@/i18n';
 import { useCalm } from '@/store/calm';
 import { useCheckins } from '@/store/checkins';
 import { useSettings, useSettingsHydrated } from '@/store/settings';
+import '@/store/assessments';
 import { registerReset } from '@/storage/wipe';
 import { appFonts } from '@/theme/fonts';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -49,6 +50,10 @@ function AppStack() {
         }}
       >
         <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen name="kiosk" options={{ animation: 'fade' }} />
+        <Stack.Screen name="assessment" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="assessment-result" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="consultation" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
         <Stack.Screen name="checkin" options={{ animation: 'slide_from_bottom', gestureEnabled: true }} />

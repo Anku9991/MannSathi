@@ -22,18 +22,35 @@ export default function Support() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const lang = useSettings((s) => s.language);
-  const { next } = useLocalSearchParams<{ next?: string }>();
+  const { next, redirect, assessmentId } = useLocalSearchParams<{
+    next?: string;
+    redirect?: 'consultation' | 'assessment-result';
+    assessmentId?: string;
+  }>();
 
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(pick(safetyMessages.title, lang));
   }, [lang]);
 
-  const proceed = () =>
-    next
+  const proceed = () => {
+    if (redirect === 'consultation') {
+      return router.replace({
+        pathname: '/consultation',
+        params: assessmentId ? { id: assessmentId } : undefined,
+      });
+    }
+    if (redirect === 'assessment-result') {
+      return router.replace({
+        pathname: '/assessment-result',
+        params: assessmentId ? { id: assessmentId } : undefined,
+      });
+    }
+    return next
       ? router.replace({ pathname: '/result', params: { id: next } })
       : router.canGoBack()
         ? router.back()
         : router.replace('/home');
+  };
 
   return (
     <Screen

@@ -71,7 +71,11 @@
     "quickTalk": "Talk to someone",
     "bandTitle": "Your band",
     "lowMoodTalk": "Talk to someone",
-    "lowMoodInsights": "See insights"
+    "lowMoodInsights": "See insights",
+    "kioskTitle": "Hospital Mental Health Check",
+    "kioskBody": "Take the 2-minute 100-point screening or open the Reception Kiosk display.",
+    "kioskStart": "Check Score / 100",
+    "kioskOpen": "Open Reception Kiosk"
   },
   "settings": {
     "title": "Settings",
@@ -111,7 +115,18 @@
     "companion": "AI companion",
     "companionHint": "Opt-in chat. Only the messages you send leave this phone.",
     "companionOpen": "Open AI companion",
-    "privacyCompanion": "AI companion is on: messages you send in its chat go to the MannSaathi server to get a reply. They aren't saved anywhere."
+    "privacyCompanion": "AI companion is on: messages you send in its chat go to the MannSaathi server to get a reply. They aren't saved anywhere.",
+    "hospitalSection": "Hospital & Reception Kiosk",
+    "kioskMode": "Reception kiosk mode",
+    "kioskModeHint": "Opens directly on the Check Your Mental Health welcome screen for entrance or OPD tablets.",
+    "openKiosk": "Open Reception Kiosk screen",
+    "hospitalName": "Hospital name",
+    "psychiatryDept": "Psychiatry department name",
+    "psychiatryLocation": "OPD location / room",
+    "psychiatryHours": "OPD hours",
+    "psychiatryPhone": "Psychiatry desk phone",
+    "kioskStats": "Screening summary: {{total}} completed · {{referred}} referred to Psychiatry (<70)",
+    "clearScreenings": "Clear screening log"
   },
   "a11y": {
     "selected": "Selected",
@@ -189,9 +204,10 @@
     "emergencyTitle": "Emergency",
     "emergencyBody": "If you or someone else is in immediate danger.",
     "emergencyCall": "Call 112",
-    "counsellorTitle": "Book a counsellor",
-    "counsellorBody": "Private sessions with a counsellor at our partner hospital. Booking will open here soon.",
+    "counsellorTitle": "Psychiatry Consultation",
+    "counsellorBody": "Confidential in-person OPD or video consultation with our hospital Psychiatry Department.",
     "counsellorSoon": "Coming soon",
+    "counsellorBook": "Book Psychiatry Consultation",
     "note": "MannSaathi does not provide emergency or medical services. Calls go to the services above, not to the app."
   },
   "breathe": {
@@ -424,5 +440,179 @@
     "homeTitle": "Talk it through",
     "homeBody": "Write to the AI companion when something's on your mind.",
     "unavailable": "The AI companion isn't set up in this version of the app."
+  },
+  "kiosk": {
+    "badge": "RECEPTION WELLBEING DESK · FREE 2-MIN CHECK",
+    "title": "Check Your Mental Health",
+    "subtitle": "Answer 8 quick questions to get your confidential Wellbeing Score out of 100 and instant guidance from our Psychiatry Department.",
+    "step1Title": "1. Basic Details",
+    "step1Body": "Name, age & contact number",
+    "step2Title": "2. 8 Quick Questions",
+    "step2Body": "Mood, sleep, stress & focus",
+    "step3Title": "3. Score / 100 & Care",
+    "step3Body": "Below 70 connects straight to Psychiatry",
+    "startCta": "Start Mental Health Check",
+    "directConsult": "Book Psychiatry Consultation Directly",
+    "openCompanion": "Open Personal Wellness Tools",
+    "staffSettings": "Hospital Setup",
+    "disclaimer": "Confidential wellbeing screening. Not a medical diagnosis tool. In urgent situations call Tele-MANAS 14416 or 112."
+  },
+  "assessment": {
+    "header": "Mental Health Check",
+    "detailsStep": "Step 1 of 9 · Your Details",
+    "questionStep": "Question {{current}} of {{total}}",
+    "detailsTitle": "Tell us a little about you",
+    "detailsBody": "Used only to generate your confidential Wellbeing Score and Psychiatry OPD referral if needed.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Enter your full name",
+    "ageLabel": "Age (years)",
+    "agePlaceholder": "e.g. 28",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "10-digit mobile number",
+    "genderLabel": "Gender",
+    "genders": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "preferNot": "Prefer not to say"
+    },
+    "visitTypeLabel": "Visiting as",
+    "visitTypes": {
+      "opd": "OPD Patient",
+      "attendant": "Family / Attendant",
+      "walkIn": "Walk-in Visitor",
+      "staff": "Hospital Staff"
+    },
+    "uhidLabel": "Hospital UHID / Registration No. (optional)",
+    "uhidPlaceholder": "e.g. UHID-10492",
+    "noteLabel": "Anything specific you want the Psychiatry team to know? (optional)",
+    "notePlaceholder": "e.g. trouble sleeping for 2 weeks, feeling overwhelmed…",
+    "validationDetails": "Please enter your name, a valid age (5–110), and a 10-digit mobile number.",
+    "startQuestions": "Continue to Questions",
+    "seeScore": "Calculate My Score (/ 100)",
+    "thresholdHint": "Scores below 70 automatically connect you to our Psychiatry Consultation desk.",
+    "domains": {
+      "moodAndOutlook": "Mood & Outlook",
+      "calmAndStress": "Calm & Stress",
+      "sleepAndEnergy": "Sleep & Energy"
+    },
+    "questions": {
+      "q1_mood": {
+        "prompt": "In the past two weeks, how often have you felt calm, cheerful, and in good spirits?",
+        "o3": "Almost every day",
+        "o2": "Most of the time",
+        "o1": "Only occasionally",
+        "o0": "Rarely or not at all"
+      },
+      "q2_interest": {
+        "prompt": "How often have you felt interested and motivated in your daily routine or activities?",
+        "o3": "Almost every day",
+        "o2": "Most of the time",
+        "o1": "Only occasionally",
+        "o0": "Rarely or not at all"
+      },
+      "q3_calm": {
+        "prompt": "How often have you felt restless, overly worried, or unable to relax?",
+        "o3": "Not at all",
+        "o2": "Several days",
+        "o1": "More than half the days",
+        "o0": "Nearly every day"
+      },
+      "q4_sleep": {
+        "prompt": "How restful and consistent has your sleep been over the last two weeks?",
+        "o3": "Very restful most nights",
+        "o2": "Mostly okay",
+        "o1": "Often interrupted or light",
+        "o0": "Very poor or sleepless"
+      },
+      "q5_energy": {
+        "prompt": "How often have you woken up feeling rested, energetic, and ready for the day?",
+        "o3": "Nearly every day",
+        "o2": "More than half the days",
+        "o1": "Only some days",
+        "o0": "Rarely or never"
+      },
+      "q6_focus": {
+        "prompt": "How easy has it been to focus on daily tasks, work, or conversations?",
+        "o3": "Very easy",
+        "o2": "Manageable most days",
+        "o1": "Often difficult",
+        "o0": "Very hard to focus"
+      },
+      "q7_overwhelm": {
+        "prompt": "How often have daily responsibilities felt too heavy or overwhelming to manage?",
+        "o3": "Rarely or never",
+        "o2": "Sometimes",
+        "o1": "Frequently",
+        "o0": "Almost constantly"
+      },
+      "q8_support": {
+        "prompt": "Do you feel emotionally supported and able to cope with daily ups and downs?",
+        "o3": "Yes, strongly supported",
+        "o2": "Mostly yes",
+        "o1": "Struggling somewhat",
+        "o0": "Feeling very alone or stuck"
+      }
+    }
+  },
+  "assessmentResult": {
+    "title": "Your Wellbeing Score",
+    "patientLine": "{{name}} · Age {{age}} · {{phone}}",
+    "bandThrivingTitle": "Strong Mental Wellbeing",
+    "bandThrivingBody": "Your score is {{score}}/100. Your mood, rest, and coping look steady right now.",
+    "bandSteadyTitle": "Steady Wellbeing with Mild Strain",
+    "bandSteadyBody": "Your score is {{score}}/100 (70 or above). Simple breathing and sleep habits can help keep you balanced.",
+    "breakdownTitle": "Area Breakdown",
+    "selfCareTitle": "Recommended for You",
+    "breatheTitle": "2-Minute Guided Breathing",
+    "breatheBody": "Lower stress and steady your heart rate right now.",
+    "soundsTitle": "Calm & Sleep Sounds",
+    "soundsBody": "Gentle rain, ocean, and soft piano loops.",
+    "consultCtaTitle": "Want to speak with a specialist anyway?",
+    "consultCtaBody": "Our Psychiatry Department is open for supportive, confidential guidance.",
+    "consultCtaButton": "Book Psychiatry Consultation",
+    "nextVisitor": "Finish & Reset for Next Visitor",
+    "doneHome": "Back to Home"
+  },
+  "consultation": {
+    "title": "Psychiatry Consultation",
+    "redirectBadge": "Score {{score}} / 100 · Below 70 — Psychiatry Consultation Recommended",
+    "walkInBadge": "Direct Psychiatry OPD Booking",
+    "redirectHeadline": "Let's connect you with our Psychiatry Team",
+    "redirectBody": "Thank you for completing the check, {{name}}. Because your wellbeing score is {{score}} out of 100 (below 70), we recommend a confidential consultation with {{department}} at {{hospital}}.",
+    "walkInHeadline": "Book a confidential Psychiatry consultation",
+    "walkInBody": "Schedule an in-person OPD visit or video consultation with {{department}} at {{hospital}}.",
+    "focusAreasLabel": "Areas needing extra care:",
+    "deptCardTitle": "Hospital Psychiatry Desk",
+    "locationLabel": "Location",
+    "hoursLabel": "OPD Timings",
+    "phoneLabel": "Desk Phone",
+    "bookingTitle": "Confirm Your Consultation Slot",
+    "dayLabel": "Preferred day",
+    "days": {
+      "today": "Today (Priority OPD)",
+      "tomorrow": "Tomorrow"
+    },
+    "slotLabel": "Preferred time",
+    "slots": {
+      "morning": "Morning · 9 AM – 12 PM",
+      "afternoon": "Afternoon · 12 PM – 3 PM",
+      "evening": "Evening · 3 PM – 5 PM"
+    },
+    "modeLabel": "Consultation mode",
+    "modes": {
+      "inPerson": "In-Person OPD",
+      "teleConsult": "Video Tele-Consult"
+    },
+    "confirmCta": "Confirm Psychiatry Consultation & Get Token",
+    "confirmedTitle": "Consultation Token Confirmed",
+    "tokenLabel": "OPD Referral Token",
+    "confirmedHint": "Please show this token at {{location}} or wait for our Psychiatry coordinator to call {{phone}}.",
+    "callDesk": "Call Psychiatry Desk",
+    "callTeleManas": "Call Tele-MANAS 14416 (24x7 Free)",
+    "breatheWhileWaiting": "Try 2-Min Breathing While You Wait",
+    "nextVisitor": "Done · Next Visitor (Reset Kiosk)",
+    "doneHome": "Done · Back to Home",
+    "walkInValidation": "Please fill in your name, age (5–110), and 10-digit mobile number to generate your OPD token."
   }
 }

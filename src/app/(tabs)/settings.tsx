@@ -12,6 +12,7 @@ import { Button } from '@/components/Button';
 import { seedLowMoodRun, seedSampleCheckins } from '@/dev/sampleData';
 import { TimeStepper } from '@/components/TimeStepper';
 import { useSettings, type Language, type ThemePreference } from '@/store/settings';
+import { useAssessments } from '@/store/assessments';
 import { useCompanion } from '@/store/companion';
 import { companionAvailable } from '@/companion/config';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -29,6 +30,8 @@ export default function Settings() {
   const { t } = useTranslation();
   const { colors, font } = useTheme();
   const s = useSettings();
+  const assessments = useAssessments((a) => a.items);
+  const clearAssessments = useAssessments((a) => a.clearAll);
   const [permission, setPermission] = useState<NotificationPermission>('undetermined');
   const [exportState, setExportState] = useState<ExportResult | 'busy' | null>(null);
   const checkedInToday = useCheckins((c) => !!selectToday(c));
@@ -81,6 +84,117 @@ export default function Settings() {
             },
           ]}
         />
+      </Section>
+
+      <Section title={t('settings.hospitalSection')}>
+        <ToggleRow
+          icon="hospital"
+          label={t('settings.kioskMode')}
+          hint={t('settings.kioskModeHint')}
+          value={s.kioskMode}
+          onChange={(kioskMode) => s.update({ kioskMode })}
+        />
+        <LinkRow icon="sparkle" label={t('settings.openKiosk')} onPress={() => router.push('/kiosk')} />
+        <AppText variant="label">{t('settings.hospitalName')}</AppText>
+        <TextInput
+          value={s.hospitalName}
+          onChangeText={(hospitalName) => s.update({ hospitalName: hospitalName.slice(0, 80) })}
+          placeholder={t('settings.hospitalName')}
+          placeholderTextColor={colors.textMuted}
+          maxLength={80}
+          maxFontSizeMultiplier={maxFontScale}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              backgroundColor: colors.surfaceAlt,
+              fontFamily: font('medium'),
+              fontSize: typeScale.body.size,
+            },
+          ]}
+        />
+        <AppText variant="label">{t('settings.psychiatryDept')}</AppText>
+        <TextInput
+          value={s.psychiatryDepartment}
+          onChangeText={(psychiatryDepartment) => s.update({ psychiatryDepartment: psychiatryDepartment.slice(0, 90) })}
+          placeholder={t('settings.psychiatryDept')}
+          placeholderTextColor={colors.textMuted}
+          maxLength={90}
+          maxFontSizeMultiplier={maxFontScale}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              backgroundColor: colors.surfaceAlt,
+              fontFamily: font('medium'),
+              fontSize: typeScale.body.size,
+            },
+          ]}
+        />
+        <AppText variant="label">{t('settings.psychiatryLocation')}</AppText>
+        <TextInput
+          value={s.psychiatryLocation}
+          onChangeText={(psychiatryLocation) => s.update({ psychiatryLocation: psychiatryLocation.slice(0, 80) })}
+          placeholder={t('settings.psychiatryLocation')}
+          placeholderTextColor={colors.textMuted}
+          maxLength={80}
+          maxFontSizeMultiplier={maxFontScale}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              backgroundColor: colors.surfaceAlt,
+              fontFamily: font('medium'),
+              fontSize: typeScale.body.size,
+            },
+          ]}
+        />
+        <AppText variant="label">{t('settings.psychiatryHours')}</AppText>
+        <TextInput
+          value={s.psychiatryHours}
+          onChangeText={(psychiatryHours) => s.update({ psychiatryHours: psychiatryHours.slice(0, 60) })}
+          placeholder={t('settings.psychiatryHours')}
+          placeholderTextColor={colors.textMuted}
+          maxLength={60}
+          maxFontSizeMultiplier={maxFontScale}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              backgroundColor: colors.surfaceAlt,
+              fontFamily: font('medium'),
+              fontSize: typeScale.body.size,
+            },
+          ]}
+        />
+        <AppText variant="label">{t('settings.psychiatryPhone')}</AppText>
+        <TextInput
+          value={s.psychiatryPhone}
+          onChangeText={(psychiatryPhone) => s.update({ psychiatryPhone: psychiatryPhone.slice(0, 24) })}
+          placeholder={t('settings.psychiatryPhone')}
+          placeholderTextColor={colors.textMuted}
+          keyboardType="phone-pad"
+          maxLength={24}
+          maxFontSizeMultiplier={maxFontScale}
+          style={[
+            styles.input,
+            {
+              color: colors.text,
+              backgroundColor: colors.surfaceAlt,
+              fontFamily: font('medium'),
+              fontSize: typeScale.body.size,
+            },
+          ]}
+        />
+        <AppText variant="caption" color="textMuted">
+          {t('settings.kioskStats', {
+            total: assessments.length,
+            referred: assessments.filter((a) => a.needsPsychiatryConsult).length,
+          })}
+        </AppText>
+        {assessments.length > 0 && (
+          <Button variant="ghost" size="md" label={t('settings.clearScreenings')} onPress={clearAssessments} />
+        )}
       </Section>
 
       <Section title={t('settings.language')}>

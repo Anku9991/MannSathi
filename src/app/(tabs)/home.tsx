@@ -38,6 +38,9 @@ export default function Home() {
       </View>
       <NowPlaying />
       <Animated.View entering={FadeInDown.duration(300)}>
+        <HospitalCheckCard />
+      </Animated.View>
+      <Animated.View entering={FadeInDown.delay(40).duration(300)}>
         <CheckInCard />
       </Animated.View>
       <LowMoodNudge />
@@ -61,6 +64,47 @@ export default function Home() {
         </View>
       </Animated.View>
     </Screen>
+  );
+}
+
+function HospitalCheckCard() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const hospitalName = useSettings((s) => s.hospitalName);
+  return (
+    <Card tone="primaryTint" style={styles.todayCard}>
+      <View style={styles.todayRow}>
+        <View style={[styles.bubble, { backgroundColor: colors.primary }]}>
+          <Icon name="hospital" color={colors.onPrimary} />
+        </View>
+        <View style={styles.flex}>
+          <AppText variant="caption" color="onPrimaryTint">
+            {hospitalName}
+          </AppText>
+          <AppText variant="bodyStrong" color="onPrimaryTint">
+            {t('home.kioskTitle')}
+          </AppText>
+        </View>
+      </View>
+      <AppText variant="label" color="onPrimaryTint" weight="regular">
+        {t('home.kioskBody')}
+      </AppText>
+      <View style={styles.btnRow}>
+        <Button
+          size="md"
+          style={styles.flex}
+          label={t('home.kioskStart')}
+          onPress={() => router.push('/assessment')}
+        />
+        <Button
+          variant="ghost"
+          size="md"
+          style={styles.flex}
+          label={t('home.kioskOpen')}
+          onPress={() => router.push('/kiosk')}
+        />
+      </View>
+    </Card>
   );
 }
 

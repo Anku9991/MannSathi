@@ -32,6 +32,13 @@ export interface SettingsState {
   companionEnabled: boolean;
   /** Send a few check-in numbers (last 7 days) with each chat message. Off by default. */
   companionShareSummary: boolean;
+  /** Hospital reception kiosk mode: opens on the Check Your Mental Health welcome screen. */
+  kioskMode: boolean;
+  hospitalName: string;
+  psychiatryDepartment: string;
+  psychiatryLocation: string;
+  psychiatryHours: string;
+  psychiatryPhone: string;
 }
 
 interface SettingsActions {
@@ -54,6 +61,12 @@ export const defaultSettings: SettingsState = {
   healthSource: 'demo',
   companionEnabled: false,
   companionShareSummary: false,
+  kioskMode: true,
+  hospitalName: 'Arogya Care Multispeciality Hospital',
+  psychiatryDepartment: 'Department of Psychiatry & Behavioural Sciences',
+  psychiatryLocation: 'OPD Block B, 2nd Floor · Room 204',
+  psychiatryHours: 'Mon–Sat · 9:00 AM – 5:00 PM',
+  psychiatryPhone: '+91 11 4000 1234',
 };
 
 export const useSettings = create<SettingsState & SettingsActions>()(

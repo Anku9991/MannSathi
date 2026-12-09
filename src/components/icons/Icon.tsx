@@ -48,7 +48,9 @@ export type IconName =
   | 'info'
   | 'sparkle'
   | 'chat'
-  | 'send';
+  | 'send'
+  | 'hospital'
+  | 'user';
 
 interface Props {
   name: IconName;
@@ -346,6 +348,20 @@ function render(name: IconName, s: S, color: string): React.ReactNode {
         <>
           <Path {...s} d="M4.5 11.6 19.5 4.5l-4.4 15-3.3-6.2-7.3-1.7Z" />
           <Path {...s} d="m11.8 13.3 7.7-8.8" />
+        </>
+      );
+    case 'hospital':
+      return (
+        <>
+          <Rect {...s} x="4" y="4" width="16" height="16" rx="3" />
+          <Path {...s} d="M12 8.5v7M8.5 12h7" />
+        </>
+      );
+    case 'user':
+      return (
+        <>
+          <Circle {...s} cx="12" cy="8.5" r="3.5" />
+          <Path {...s} d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
         </>
       );
   }
